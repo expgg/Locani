@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locani | Your Local Anime Vault</title>
+    <style>
+        /* Base Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --bg-start: #1e1b4b;
+            --bg-end: #020617;
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Background Layout */
+        body {
+            background: radial-gradient(circle at top right, var(--bg-start), var(--bg-end));
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* Frosted Glass Container */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            max-w: 768px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 48px;
+            text-center: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: border-color 0.3s ease;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            margin-bottom: 16px;
+            background: linear-gradient(45deg, #818cf8, #22d3ee, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            line-height: 1.6;
+            max-width: 512px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Button Group Layout */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 64px;
+        }
+
+        /* Interactive Buttons */
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-main);
+            padding: 16px 40px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active, .btn-secondary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            padding: 16px 40px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Features Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            text-align: left;
+        }
+
+        .card {
+            padding: 24px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .card-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-local { color: #818cf8; }
+        .card-audio { color: #22d3ee; }
+        .card-vercel { color: #c084fc; }
+
+        .card p {
+            font-size: 0.875rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 48px;
+            color: #475569;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- UI Container -->
+    <div class="glass-panel">
+        
+        <h1>Locani</h1>
+        <p class="subtitle">The bridge between your HDD and your browser. Stream your personal anime collection with a beautiful, modern interface.</p>
+        
+        <!-- Actions -->
+        <div class="btn-group">
+            <button id="launchBtn" class="btn-primary">Launch Library</button>
+            <button class="btn-secondary">Sync HDD</button>
+        </div>
+
+        <!-- Features -->
+        <div class="grid">
+            <div class="card">
+                <div class="card-title card-local">Local-First</div>
+                <p>Stream high-bitrate files directly from your hardware without cloud lag.</p>
+            </div>
+            <div class="card">
+                <div class="card-title card-audio">Dual Audio</div>
+                <p>Full support for English and Japanese tracks with dynamic subtitle switching.</p>
+            </div>
+            <div class="card">
+                <div class="card-title card-vercel">Vercel Ready</div>
+                <p>Deploy your frontend to the web while your files stay private at home.</p>
+            </div>
+        </div>
+
+    </div>
+    
+    <footer>Built for Otakus • <span id="year"></span></footer>
+
+    <!-- Logic -->
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        document.getElementById('launchBtn').addEventListener('click', () => {
+            alert('Opening your Locani library...');
+        });
+    </script>
+</body>
+</html>
